@@ -1,0 +1,11 @@
+{
+  "_note": "Ссылки на категории DNS. Я не смог проверить их вживую — откройте в браузере и поправьте при необходимости (после /catalog/ идёт хэш категории).",
+  "cpu": "https://www.dns-shop.ru/catalog/17a899cd16404e77/processory/",
+  "gpu": "https://www.dns-shop.ru/catalog/17a89aab16404e77/videokarty/",
+  "motherboard": "https://www.dns-shop.ru/catalog/17a89a0416404e77/materinskie-platy/",
+  "ram": "https://www.dns-shop.ru/catalog/17a89a3916404e77/operativnaya-pamyat-dimm/",
+  "ssd": "https://www.dns-shop.ru/catalog/8a9ddfba20724e77/ssd-nakopiteli/",
+  "psu": "https://www.dns-shop.ru/catalog/17a89c5616404e77/bloki-pitaniya/",
+  "case": "https://www.dns-shop.ru/catalog/17a89c2216404e77/korpusa/",
+  "cooler": "https://www.dns-shop.ru/catalog/17a9cc2d16404e77/kulery-dlya-processorov/"
+}

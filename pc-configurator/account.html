@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Личный кабинет — PC Configurator</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">
+        <span class="logo__icon">⚙</span>
+        <span class="logo__text">PC<span class="logo__accent">Configurator</span></span>
+      </a>
+      <div class="header__right">
+        <a href="index.html" class="btn btn--ghost btn--sm">← К конфигуратору</a>
+        <div class="user-menu" id="userMenu">
+          <button class="user-btn user-btn--profile" id="profileBtn" type="button">
+            <span class="user-avatar" id="userAvatar">?</span>
+            <span class="user-name" id="userName">Пользователь</span>
+            <span class="user-badge hidden" id="buildsBadge">0</span>
+            <span class="user-arrow">▾</span>
+          </button>
+          <div class="user-dropdown hidden" id="userDropdown">
+            <div class="user-dropdown__header">
+              <span class="user-avatar user-avatar--lg" id="ddAvatar">?</span>
+              <div>
+                <div class="user-dropdown__name" id="ddName">—</div>
+                <div class="user-dropdown__email" id="ddEmail">—</div>
+              </div>
+            </div>
+            <div class="user-dropdown__menu">
+              <a class="user-dropdown__item" href="#profile">Профиль</a>
+              <a class="user-dropdown__item" href="#builds">Мои сборки</a>
+              <a class="user-dropdown__item" href="#settings">Настройки</a>
+              <div class="user-dropdown__divider"></div>
+              <button class="user-dropdown__item user-dropdown__item--danger" id="logoutBtn" type="button">Выйти</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="account">
+    <aside class="account__sidebar">
+      <nav class="account-nav">
+        <a class="account-nav__item" data-tab="profile" href="#profile">
+          <span class="account-nav__icon">👤</span><span>Профиль</span>
+        </a>
+        <a class="account-nav__item" data-tab="builds" href="#builds">
+          <span class="account-nav__icon">📦</span><span>Мои сборки</span>
+          <span class="account-nav__count hidden" id="navBuildsCount">0</span>
+        </a>
+        <a class="account-nav__item" data-tab="settings" href="#settings">
+          <span class="account-nav__icon">⚙</span><span>Настройки</span>
+        </a>
+      </nav>
+    </aside>
+
+    <section class="account__content">
+      <!-- ═ Профиль ═ -->
+      <div class="account-panel hidden" data-panel="profile">
+        <div class="account-panel__header">
+          <h1>Профиль</h1>
+          <p>Ваши данные, которые видит система</p>
+        </div>
+
+        <div class="card">
+          <div class="profile-hero">
+            <div class="user-avatar user-avatar--xl" id="accountAvatar">
+            <span class="user-avatar__text" id="profileAvatarText">?</span>
+            <img class="user-avatar__img hidden" id="profileAvatarImg" alt="Аватар">
+            </div>
+            <div>
+              <div class="profile-hero__name" id="profileName">—</div>
+              <div class="profile-hero__email" id="profileEmail">—</div>
+              <div class="profile-hero__id" id="profileId"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card__title">Редактировать профиль</h2>
+          <form id="profileForm" class="form" novalidate>
+            <div class="form__field">
+              <label>Имя</label>
+              <input type="text" name="name" id="editName" placeholder="Ваше имя" autocomplete="name" />
+            </div>
+            <div class="form__field">
+              <label>Email</label>
+              <input type="email" name="email" id="editEmail" placeholder="you@mail.ru" autocomplete="email" />
+            </div>
+            <div class="form__actions">
+              <button type="submit" class="btn btn--primary btn--sm">Сохранить</button>
+              <span class="form__status hidden" id="profileStatus"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card__title">Сменить пароль</h2>
+          <form id="passwordForm" class="form" novalidate>
+            <div class="form__field">
+              <label>Текущий пароль</label>
+              <input type="password" name="old" autocomplete="current-password" />
+            </div>
+            <div class="form__field">
+              <label>Новый пароль</label>
+              <input type="password" name="new" autocomplete="new-password" minlength="6" />
+            </div>
+            <div class="form__actions">
+              <button type="submit" class="btn btn--primary btn--sm">Сменить пароль</button>
+              <span class="form__status hidden" id="passwordStatus"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ═ Мои сборки ═ -->
+      <div class="account-panel hidden" data-panel="builds">
+        <div class="account-panel__header">
+          <h1>Мои сборки</h1>
+          <p>Сохранённые конфигурации ПК</p>
+        </div>
+        <div id="buildsContainer" class="builds-container"></div>
+      </div>
+
+      <!-- ═ Настройки ═ -->
+      <div class="account-panel hidden" data-panel="settings">
+        <div class="account-panel__header">
+          <h1>Настройки</h1>
+          <p>Опасная зона</p>
+        </div>
+        <div class="card card--danger">
+          <h2 class="card__title card__title--danger">Удалить аккаунт</h2>
+          <p class="card__text">Все сохранённые сборки и данные будут удалены безвозвратно. Это действие необратимо.</p>
+          <button class="btn btn--danger btn--sm" id="deleteAccountBtn" type="button">Удалить аккаунт</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Цены берутся из DNS. Не является публичной офертой.</p>
+    </div>
+  </footer>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/avatar.js"></script>
+<script src="js/account.js"></script>
+</body>
+</html>

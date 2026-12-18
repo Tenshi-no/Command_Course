@@ -1,0 +1,9 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+scikit-learn>=1.4
+numpy>=1.26
+# только для парсера DNS (python -m app.cli scrape):
+playwright>=1.44
+# только для тестов:
+pytest>=8
+httpx>=0.27

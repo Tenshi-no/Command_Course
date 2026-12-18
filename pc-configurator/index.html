@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC Configurator — умная сборка ПК</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="/" class="logo">
+        <span class="logo__icon">⚙</span>
+        <span class="logo__text">PC<span class="logo__accent">Configurator</span></span>
+      </a>
+
+      <div class="header__right">
+        <div class="header__status">
+          <span class="status-dot" id="apiStatus"></span>
+          <span id="apiStatusText">Проверка API…</span>
+        </div>
+
+        <!-- Личный кабинет -->
+        <div class="user-menu" id="userMenu">
+          <button class="user-btn user-btn--login" id="loginBtn" type="button">
+            <span>Войти</span>
+          </button>
+
+          <button class="user-btn user-btn--profile hidden" id="profileBtn" type="button">
+            <div class="user-avatar" id="headerAvatar">
+                <span class="user-avatar__text">?</span>
+                <img class="user-avatar__img hidden" alt="Аватар">
+            </div>
+            <span class="user-name">Пользователь</span>
+            <span class="user-badge hidden" id="buildsBadge">0</span>
+            <span class="user-arrow">▾</span>
+        </button>
+
+          <div class="user-dropdown hidden" id="userDropdown">
+            <div class="user-dropdown__header">
+              <span class="user-avatar user-avatar--lg">?</span>
+              <div>
+                <div class="user-dropdown__name">Пользователь</div>
+                <div class="user-dropdown__email">—</div>
+              </div>
+            </div>
+            <div class="user-dropdown__menu">
+                <a class="user-dropdown__item" href="account.html#profile">Профиль</a>
+                <a class="user-dropdown__item" href="account.html#builds">Мои сборки</a>
+                    <div class="user-dropdown__divider"></div>
+                <button class="user-dropdown__item user-dropdown__item--danger" data-action="logout" type="button">Выйти</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Соберите ПК под свой бюджет</h1>
+      <p>Укажите бюджет и задачи — подберём комплектующие по актуальным ценам DNS.</p>
+    </section>
+
+    <section class="card form-card">
+      <form id="buildForm" class="form" novalidate>
+        <div class="form__row">
+          <div class="form__field">
+            <label for="budget">Бюджет, ₽</label>
+            <input type="number" id="budget" name="budget" min="15000" max="1000000" step="1000" value="100000" required />
+            <input type="range" id="budgetRange" min="15000" max="500000" step="1000" value="100000" class="range" />
+            <small class="hint" id="budgetHint">100 000 ₽</small>
+          </div>
+
+          <div class="form__field">
+            <label for="purpose">Назначение</label>
+            <select id="purpose" name="purpose">
+              <option value="gaming">Игровой ПК</option>
+              <option value="work">Работа / учёба</option>
+              <option value="streaming">Стриминг / монтаж</option>
+              <option value="universal" selected>Универсальный</option>
+              <option value="office">Офисный</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="form__field">
+            <label for="resolution">Целевое разрешение</label>
+            <select id="resolution" name="resolution">
+              <option value="1080p" selected>1080p (Full HD)</option>
+              <option value="1440p">1440p (QHD)</option>
+              <option value="2160p">4K (UHD)</option>
+            </select>
+          </div>
+
+          <div class="form__field">
+            <label>Предпочтение по процессору</label>
+            <div class="radio-group">
+              <label class="radio"><input type="radio" name="cpu_brand" value="any" checked /><span>Любой</span></label>
+              <label class="radio"><input type="radio" name="cpu_brand" value="intel" /><span>Intel</span></label>
+              <label class="radio"><input type="radio" name="cpu_brand" value="amd" /><span>AMD</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form__field">
+          <label>Что нужно включить в сборку</label>
+          <div class="checkbox-group">
+            <label class="checkbox"><input type="checkbox" name="need_gpu" checked /><span>Видеокарта</span></label>
+            <label class="checkbox"><input type="checkbox" name="need_os" /><span>Windows</span></label>
+            <label class="checkbox"><input type="checkbox" name="need_peripherals" /><span>Монитор + периферия</span></label>
+            <label class="checkbox"><input type="checkbox" name="need_wifi" /><span>Wi-Fi на плате</span></label>
+          </div>
+        </div>
+
+        <div class="form__field">
+          <label for="notes">Доп. пожелания (необязательно)</label>
+          <textarea id="notes" name="notes" rows="2" placeholder="Например: тихий ПК, RGB, определённый бренд…"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn--primary" id="submitBtn">
+          <span class="btn__label">Подобрать сборку</span>
+          <span class="btn__spinner hidden"></span>
+        </button>
+      </form>
+    </section>
+
+    <section id="results" class="results hidden">
+      <div class="results__summary card">
+        <div>
+          <h2 class="results__title">Готовая сборка</h2>
+          <p class="results__subtitle" id="resultsSubtitle"></p>
+        </div>
+        <div class="results__totals">
+          <div class="total">
+            <span class="total__label">Итого</span>
+            <span class="total__value" id="totalPrice">—</span>
+          </div>
+          <div class="total total--muted">
+            <span class="total__label">Остаток бюджета</span>
+            <span class="total__value" id="remaining">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="components" id="componentsList"></div>
+
+      <div class="results__actions">
+        <button class="btn btn--ghost" id="saveBuildBtn" type="button">💾 Сохранить сборку</button>
+        <button class="btn btn--ghost" id="copyBtn" type="button">Скопировать сборку</button>
+        <button class="btn btn--ghost" id="printBtn" type="button">Печать / PDF</button>
+      </div>
+    </section>
+
+    <div id="errorBox" class="error hidden"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Цены берутся из DNS. Не является публичной офертой.</p>
+    </div>
+  </footer>
+
+  <!-- ═══ Модалка: вход / регистрация ═══ -->
+  <div class="modal-overlay hidden" id="authModal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal__close" data-close="authModal" type="button" aria-label="Закрыть">✕</button>
+      <div class="modal__header">
+        <h2>Добро пожаловать</h2>
+        <p>Войдите, чтобы сохранять свои сборки</p>
+      </div>
+      <div class="tabs">
+        <button class="tab tab--active" data-tab="login" type="button">Вход</button>
+        <button class="tab" data-tab="register" type="button">Регистрация</button>
+      </div>
+      <form id="authForm" novalidate>
+        <div class="form__field hidden" data-tab-field="register">
+          <label>Имя</label>
+          <input type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name" />
+        </div>
+        <div class="form__field">
+          <label>Email</label>
+          <input type="email" name="email" required placeholder="you@mail.ru" autocomplete="email" />
+        </div>
+        <div class="form__field">
+          <label>Пароль</label>
+          <input type="password" name="password" required minlength="6" placeholder="Минимум 6 символов" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn--primary" id="authSubmit">Войти</button>
+        <div class="modal__error hidden" id="authError"></div>
+      </form>
+      <p class="modal__note hidden" id="authDemoNote">Демо-режим: данные сохраняются локально в браузере</p>
+    </div>
+  </div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/avatar.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
